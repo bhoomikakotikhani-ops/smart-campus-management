@@ -1,8 +1,27 @@
+
 @import "tailwindcss";
 
 :root {
-  --background: #ffffff;
-  --foreground: #171717;
+  --background: #f5f1e8;
+  --foreground: #20372e;
+
+  --primary: #245744;
+  --primary-hover: #194432;
+
+  --sidebar: #173d32;
+  --sidebar-hover: #285b49;
+
+  --surface: #fffdf8;
+  --border: #e5e0d4;
+  --muted: #718078;
+
+  --success: #39845c;
+  --danger: #c44d4d;
+  --warning: #b88936;
+
+  --accent: #c5a45c;
+  --sage: #e3ece3;
+  --soft-teal: #dcebe7;
 }
 
 @theme inline {
@@ -12,15 +31,124 @@
   --font-mono: var(--font-geist-mono);
 }
 
-@media (prefers-color-scheme: dark) {
-  :root {
-    --background: #0a0a0a;
-    --foreground: #ededed;
-  }
+* {
+  box-sizing: border-box;
+}
+
+html {
+  scroll-behavior: smooth;
 }
 
 body {
-  background: var(--background);
+  margin: 0;
+  background:
+    radial-gradient(ellipse at 8% 5%, rgba(197, 164, 92, 0.12), transparent 32%),
+    radial-gradient(ellipse at 92% 35%, rgba(68, 125, 94, 0.10), transparent 35%),
+    var(--background);
   color: var(--foreground);
-  font-family: Arial, Helvetica, sans-serif;
+  font-family: var(--font-geist-sans), Arial, sans-serif;
+  -webkit-font-smoothing: antialiased;
+}
+
+button,
+input,
+select,
+textarea {
+  font: inherit;
+}
+
+button {
+  cursor: pointer;
+}
+
+button:disabled {
+  cursor: not-allowed;
+}
+
+a {
+  text-decoration: none;
+}
+
+::selection {
+  background: #c5a45c;
+  color: #173d32;
+}
+
+input:focus,
+select:focus,
+textarea:focus {
+  outline: none;
+}
+
+::-webkit-scrollbar {
+  width: 8px;
+  height: 8px;
+}
+
+::-webkit-scrollbar-track {
+  background: #eee9df;
+}
+
+::-webkit-scrollbar-thumb {
+  background: #b8c8bc;
+  border-radius: 10px;
+}
+
+::-webkit-scrollbar-thumb:hover {
+  background: #829b8b;
+}
+/* Hide sidebar scrollbar while keeping scrolling enabled */
+/* Sidebar scrollbar - dark green track and thumb */
+.sidebar-scrollbar {
+  scrollbar-width: thin;
+  scrollbar-color: #547566 #173d32;
+}
+
+.sidebar-scrollbar::-webkit-scrollbar {
+  width: 7px;
+}
+
+.sidebar-scrollbar::-webkit-scrollbar-track {
+  background: #173d32;
+}
+
+.sidebar-scrollbar::-webkit-scrollbar-thumb {
+  background: #547566;
+  border: 1px solid #173d32;
+  border-radius: 10px;
+}
+
+.sidebar-scrollbar::-webkit-scrollbar-thumb:hover {
+  background: #c5a45c;
+}
+
+/* Premium dashboard background pattern */
+.dashboard-pattern {
+  position: absolute;
+  inset: 0;
+  background-color: #f5f1e8;
+  background-image:
+    radial-gradient(circle, rgba(36, 87, 68, 0.25) 1.5px, transparent 2px),
+    repeating-linear-gradient(
+      135deg,
+      transparent 0px,
+      transparent 35px,
+      rgba(36, 87, 68, 0.07) 36px,
+      transparent 38px
+    );
+  background-size: 24px 24px, auto;
+}
+
+.dashboard-pattern::after {
+  content: "";
+  position: absolute;
+  top: 35px;
+  right: 35px;
+  width: 260px;
+  height: 260px;
+  border: 2px solid rgba(197, 164, 92, 0.3);
+  border-radius: 50%;
+  box-shadow:
+    0 0 0 25px rgba(197, 164, 92, 0.08),
+    0 0 0 50px rgba(36, 87, 68, 0.06);
 }
