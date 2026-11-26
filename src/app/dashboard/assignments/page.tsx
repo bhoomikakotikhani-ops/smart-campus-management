@@ -1,4 +1,4 @@
-﻿
+
 "use client";
 
 import { useEffect, useState } from "react";
@@ -240,6 +240,16 @@ async function handleDelete(assignmentId: number) {
               View and manage course assignments.
             </p>
           </div>
+
+          {canCreate && (
+            <button
+              type="button"
+              onClick={() => setShowForm(!showForm)}
+              className="rounded-lg bg-[#245744] px-5 py-3 font-medium text-white hover:bg-[#194432]"
+            >
+              {showForm ? "Close Form" : "+ Add Assignment"}
+            </button>
+          )}
         </div>
 
         {message && (
@@ -418,8 +428,6 @@ async function handleDelete(assignmentId: number) {
                       </p>
                     </div>
 
-
-
                   </article>
                 );
               })}
@@ -430,6 +438,4 @@ async function handleDelete(assignmentId: number) {
     </main>
   );
 }
-
-
 

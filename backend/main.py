@@ -6,9 +6,9 @@ from fastapi.middleware.cors import CORSMiddleware
 from pydantic import BaseModel, Field, field_validator
 from sqlalchemy.orm import Session
 from sqlalchemy.exc import IntegrityError
-from database import get_db
+from backend.database import get_db
 
-from models import (
+from backend.models import (
     User,
     Attendance,
     Course,
@@ -24,7 +24,7 @@ from models import (
     EventRegistration,
     Notification
 )
-from security import (
+from backend.security import(
     hash_password,
     verify_password,
     create_access_token,

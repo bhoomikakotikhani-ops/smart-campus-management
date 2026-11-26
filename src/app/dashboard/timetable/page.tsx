@@ -240,9 +240,7 @@ async function handleDelete(timetableId: number) {
   }
 }
 
-  const isAdmin = ["admin", "faculty"].includes(
-  user?.role.toLowerCase() || ""
-);
+ const isAdmin = user?.role.toLowerCase() === "admin";
   const sortedEntries = [...entries].sort((a, b) => {
     const days = [
       "Monday",
@@ -357,20 +355,11 @@ async function handleDelete(timetableId: number) {
                   className="w-full rounded-lg border border-[#d8d1c3] p-3"
                 >
                   <option value="">Select faculty</option>
-                  {faculty
-                    .filter(
-                      (member) =>
-                        !form.course_id ||
-                        courses.find(
-                          (course) =>
-                            course.id === Number(form.course_id)
-                        )?.faculty_id === member.id
-                    )
-                    .map((member) => (
-                      <option key={member.id} value={member.id}>
-                        {member.full_name}
-                      </option>
-                    ))}
+                 {faculty.map((member) => (
+                 <option key={member.id} value={member.id}>
+                 {member.full_name}
+                  </option>
+                ))}
                 </select>
               </div>
 

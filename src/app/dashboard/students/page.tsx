@@ -1,4 +1,4 @@
-
+﻿
 "use client";
 
 import { useEffect, useState } from "react";
@@ -368,7 +368,7 @@ export default function StudentsPage() {
                 }}
                 className="text-[#718078] hover:text-[#20372e]"
               >
-                âœ•
+               ×
               </button>
             </div>
 
@@ -547,15 +547,15 @@ export default function StudentsPage() {
                       </td>
 
                       <td className="px-5 py-4 text-[#344b40]">
-                        {student.roll_number || "â€”"}
+                       {student.roll_number || "—"}
                       </td>
 
                       <td className="px-5 py-4 text-[#344b40]">
-                        {student.department_id ?? "â€”"}
+                       {student.department_id ?? "—"}
                       </td>
 
                       <td className="px-5 py-4 text-[#344b40]">
-                        {student.semester ?? "â€”"}
+                        {student.semester ?? "—"}
                       </td>
 
                       <td className="px-5 py-4">
@@ -586,4 +586,7 @@ export default function StudentsPage() {
     </main>
   );
 }
+
+
+
 
