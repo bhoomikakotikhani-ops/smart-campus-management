@@ -310,7 +310,6 @@ def create_student_profile(
     db: Session = Depends(get_db),
     current_user: User = Depends(require_admin)
 ):
-    # Check whether the user exists and is a student
     student = db.query(User).filter(
         User.id == user_id,
         User.role == "student"
@@ -322,7 +321,6 @@ def create_student_profile(
             detail="Student account not found."
         )
 
-    # Prevent duplicate profiles
     existing_profile = db.query(StudentProfile).filter(
         StudentProfile.user_id == user_id
     ).first()
@@ -333,7 +331,6 @@ def create_student_profile(
             detail="Student profile already exists."
         )
 
-    # Validate department if supplied
     if profile_data.department_id is not None:
         department = db.query(Department).filter(
             Department.id == profile_data.department_id
@@ -376,6 +373,7 @@ def create_student_profile(
             "admission_year": new_profile.admission_year
         }
     }
+
 @app.post(
     "/auth/register",
     response_model=RegisterResponse,
@@ -405,6 +403,17 @@ def register_user(
 
     try:
         db.add(new_user)
+        db.flush()
+
+        send_notification(
+            db,
+            ["admin", "faculty"],
+            "New Student Registered",
+            f"{new_user.full_name} ({new_user.email}) has created a student account.",
+            "student_created",
+            new_user.id
+        )
+
         db.commit()
         db.refresh(new_user)
 
@@ -1966,6 +1975,15 @@ def create_student(
         )
 
         db.add(new_profile)
+        
+        send_notification(
+            db,
+            ["admin", "faculty"],
+            "New Student Added",
+            f"{new_student.full_name} ({new_student.email}) was added by Admin.",
+            "student_created",
+            new_student.id
+        )
         db.commit()
         db.refresh(new_student)
         db.refresh(new_profile)
