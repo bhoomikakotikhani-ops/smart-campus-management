@@ -51,7 +51,7 @@ export default function ProfilePage() {
     setSaving(true);
 
     try {
-      const response = await fetch("http://127.0.0.1:8000/users/me", {
+      const response = await fetch("https://smart-campus-backend-2foq.onrender.com/users/me", {
         method: "PATCH",
         headers: {
           "Content-Type": "application/json",
