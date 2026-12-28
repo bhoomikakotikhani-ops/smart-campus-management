@@ -4,7 +4,7 @@
 import { useEffect, useState } from "react";
 import { useRouter } from "next/navigation";
 
-const API_URL = "https://smart-campus-backend-2foq.onrender.com";
+const API_URL = "http://127.0.0.1:8000";
 
 type Performance = {
   id: number;
@@ -58,6 +58,7 @@ export default function PerformancePage() {
 
   const [records, setRecords] = useState<Performance[]>([]);
   const [students, setStudents] = useState<Student[]>([]);
+  const [courses, setCourses] = useState<Course[]>([]);
   const [courses, setCourses] = useState<Course[]>([]);
   const [user, setUser] = useState<User | null>(null);
 

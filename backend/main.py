@@ -6,9 +6,9 @@ from fastapi.middleware.cors import CORSMiddleware
 from pydantic import BaseModel, Field, field_validator
 from sqlalchemy.orm import Session
 from sqlalchemy.exc import IntegrityError
-from backend.database import get_db
+from database import get_db
 
-from backend.models import (
+from models import (
     User,
     Attendance,
     Course,
@@ -24,7 +24,7 @@ from backend.models import (
     EventRegistration,
     Notification
 )
-from backend.security import(
+from security import(
     hash_password,
     verify_password,
     create_access_token,
@@ -108,16 +108,15 @@ app = FastAPI(
 
 app.add_middleware(
     CORSMiddleware,
-    allow_origins=[
-        "http://localhost:3000",
-        "http://127.0.0.1:3000",
-        "https://smart-campus-nine-nu.vercel.app"
-    ],
+   allow_origins=[
+    "http://localhost:3000",
+    "http://127.0.0.1:3000",
+    "https://smart-campus-nine-nu.vercel.app"
+],
     allow_credentials=True,
     allow_methods=["*"],
     allow_headers=["*"]
 )
-
 
 
 # Registration request

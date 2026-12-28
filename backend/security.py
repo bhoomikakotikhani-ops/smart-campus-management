@@ -4,7 +4,7 @@ from datetime import datetime, timedelta, timezone
 import jwt
 from pwdlib import PasswordHash
 
-from backend.database import settings
+from database import settings
 
 
 # Password hashing using Argon2

@@ -4,7 +4,7 @@
 import { useEffect, useState } from "react";
 import { useRouter } from "next/navigation";
 
-const API_URL = "https://smart-campus-backend-2foq.onrender.com";
+const API_URL = "http://127.0.0.1:8000";
 
 type Attendance = {
   id: number;
@@ -139,14 +139,14 @@ export default function AttendancePage() {
 
   if (loading) {
     return (
-      <main className="min-h-screen bg-slate-50 p-8">
+      <main className="min-h-screen bg-transparent p-8">
         <p className="text-slate-600">Loading attendance...</p>
       </main>
     );
   }
 
   return (
-    <main className="min-h-screen bg-slate-50 p-6 md:p-10">
+    <main className="min-h-screen bg-transparent p-6 md:p-10 text-[#20372e]">
       <div className="mx-auto max-w-6xl">
 
         <button
@@ -183,7 +183,7 @@ export default function AttendancePage() {
         )}
 
         {(user?.role === "admin" || user?.role === "faculty") && (
-          <section className="mb-8 rounded-xl border border-slate-200 bg-white p-6 shadow-sm">
+          <section className="mb-8 rounded-2xl border border-[#e5e0d4] bg-[#f8f6ef] p-6 shadow-sm">
             <h2 className="mb-5 text-xl font-semibold text-slate-900">
               Mark Attendance
             </h2>
@@ -252,7 +252,7 @@ export default function AttendancePage() {
                 <button
                   type="submit"
                   disabled={submitting}
-                  className="rounded-lg bg-blue-700 px-6 py-3 font-medium text-white hover:bg-blue-800 disabled:cursor-not-allowed disabled:opacity-60"
+                 className="rounded-xl bg-[#245744] px-6 py-3 font-semibold text-white hover:bg-[#194432] disabled:cursor-not-allowed disabled:opacity-60"
                 >
                   {submitting ? "Saving..." : "Record Attendance"}
                 </button>
@@ -262,7 +262,7 @@ export default function AttendancePage() {
           </section>
         )}
 
-        <section className="rounded-xl border border-slate-200 bg-white p-6 shadow-sm">
+        <section className="rounded-2xl border border-[#e5e0d4] bg-[#f8f6ef] p-6 shadow-sm">
           <div className="mb-5 flex flex-wrap items-center justify-between gap-3">
             <h2 className="text-xl font-semibold text-slate-900">
               Attendance Records

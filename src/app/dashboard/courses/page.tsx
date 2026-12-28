@@ -4,7 +4,7 @@
 import { useEffect, useState } from "react";
 import { useRouter } from "next/navigation";
 
-const API_URL = "https://smart-campus-backend-2foq.onrender.com";
+const API_URL = "http://127.0.0.1:8000";
 
 type Course = {
   id: number;
@@ -28,7 +28,7 @@ const emptyForm = {
   course_name: "",
   description: "",
   credits: 3,
-  faculty_id: 3,
+  faculty_id: 18,
   department_id: "",
 };
 
